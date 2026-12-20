@@ -69,4 +69,15 @@ public class UsersBean {
             entityManager.persist(userGroup);
         }
     }
+
+    public Collection<String> findUsernamesByUserIds(Collection<Long> userIds) {
+        LOG.info("findUsernamesByUserIds");
+        if (userIds.isEmpty()) {
+            return new ArrayList<>();
+        }
+        return entityManager
+                .createQuery("SELECT u.username FROM User u WHERE u.id IN :userIds", String.class)
+                .setParameter("userIds", userIds)
+                .getResultList();
+    }
 }
